@@ -13,7 +13,7 @@ export default function Error() {
   const theme = useThemeStore(state => state.theme);
 
   const searchParams = useSearchParams();
-  const errorCode = searchParams.get('code') || '0';
+  const errorCode = searchParams.get('code');
   const errorMessage = searchParams.get('message');
 
   return (
@@ -53,7 +53,7 @@ export default function Error() {
         </h2>
 
         <p className='mt-6 max-h-[200px] w-full max-w-[500px] text-base text-secondary'>
-          {errorCode ? t(`errorPage.messages.${errorCode}`, { error: errorMessage }) : errorMessage}
+          {errorCode ? t(`errorPage.messages.${errorCode}`, { error: errorMessage }) : errorMessage || t('errorPage.messages.0')}
         </p>
 
         <div className='mt-6 flex w-full items-center justify-between'>
