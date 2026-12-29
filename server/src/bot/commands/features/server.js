@@ -385,7 +385,10 @@ module.exports = {
         sendLog(interaction.guild.id, await interaction.translate('commands.server.logging_messages.reward_removed', { role: `<@&${roleId}>`, user: interaction.user.toString() }))
           .catch(() => null);
 
-        return interaction.followUp(await interaction.translate('commands.server.groups.remove.subcommands.reward.reward_removed'));
+        return interaction.followUp({
+          content: await interaction.translate('commands.server.groups.remove.subcommands.reward.reward_removed', { role: `<@&${roleId}>` }),
+          allowedMentions: { parse: [] }
+        });
       }
     }
 
