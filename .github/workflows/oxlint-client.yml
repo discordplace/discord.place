@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   oxlint:
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - uses: actions/checkout@v7
 
